@@ -14,8 +14,8 @@ participants:
   - Père Noël
   - Mère Noël
   - Rudolf
-  - Comète
-  - Éclair
+  - Saint Nicolas
+  - Noëlle
   - Fée Dragée
   - Lutin Farceur
   - Bonhomme de Neige
@@ -41,13 +41,14 @@ categories:
 
 # Messages fun pour la révélation
 fun_messages:
+  # Keep them plain: everyone must understand "you give a gift to <name>"
   - "🎁 Mission top secrète : trouver le cadeau parfait pour"
-  - "🎄 Le destin a parlé ! Tu dois gâter"
-  - "🦌 Rudolf te confie une mission : faire plaisir à"
-  - "⭐ Les étoiles se sont alignées ! Tu offres à"
-  - "🎅 Ho ho ho ! Le Père Noël compte sur toi pour"
-  - "❄️ Sous le sceau du secret, tu dois choyer"
   - "🔔 Ding dong ! C'est l'heure de trouver un cadeau pour"
+  - "🎄 C'est décidé ! Tu offres un cadeau à"
+  - "⭐ Ta mission : faire un cadeau à"
+  - "🦌 Les rennes ont choisi ! Tu fais un cadeau à"
+  - "❄️ Chut, c'est un secret : tu offres un cadeau à"
+  - "🎅 Ho ho ho ! Cette année, tu offres un cadeau à"
 
 # Mots de passe possibles (un nombre sera ajouté)
 passwords:

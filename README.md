@@ -49,7 +49,7 @@ push to `main` and serves https://secretsanta.pbou.dev
 - **Code Konami** : ↑↑↓↓←→←→BA
 - **Clic sur flocons** : Fait un son !
 - **5 échecs de login** : Message spécial
-- **Mode admin** : Login `admin` / `perenoel2024`
+- **Mode admin** : Login `admin` / `noel`
 
 ## 💰 Budget
 

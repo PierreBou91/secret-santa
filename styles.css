@@ -614,6 +614,24 @@ main {
     to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+.categories-intro {
+    margin: 12px 0 16px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.categories-list {
+    list-style: none;
+}
+
+.categories-list li {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid var(--gold-primary);
+    font-weight: 600;
+}
+
 .demo-banner {
     width: 100%;
     max-width: 500px;

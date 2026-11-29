@@ -4,69 +4,78 @@
     "budget": "10 à 20€",
     "demo": true
   },
+  "categories": [
+    "Quelque chose qui fait rire",
+    "Quelque chose dont la personne ne soupçonne pas avoir besoin",
+    "Quelque chose de nostalgique",
+    "Quelque chose de luxueux (mais dans le budget)",
+    "Quelque chose de personnalisé",
+    "Quelque chose à manger ou à boire",
+    "Une expérience à vivre"
+  ],
   "participants": [
     {
-      "codename": "LutinFestif58",
-      "password": "etoile70",
-      "realName": "Comète",
-      "giftee": "Mère Noël",
-      "funMessage": "❄️ Sous le sceau du secret, tu dois choyer",
-      "category": "Quelque chose de personnalisé"
-    },
-    {
-      "codename": "GuirlandeSecrète82",
-      "password": "neige66",
-      "realName": "Mère Noël",
-      "giftee": "Éclair",
-      "funMessage": "🎄 Le destin a parlé ! Tu dois gâter",
-      "category": "Quelque chose à manger ou à boire"
-    },
-    {
-      "codename": "TraineauJoyeux11",
-      "password": "neige77",
-      "realName": "Éclair",
-      "giftee": "Père Noël",
-      "funMessage": "🎁 Mission top secrète : trouver le cadeau parfait pour",
-      "category": "Quelque chose qui fait rire"
-    },
-    {
-      "codename": "BouleJoyeuse13",
-      "password": "bonbon40",
-      "realName": "Père Noël",
+      "codename": "BouleFestive49",
+      "password": "sapin52",
+      "realName": "Saint Nicolas",
       "giftee": "Lutin Farceur",
-      "funMessage": "🎄 Le destin a parlé ! Tu dois gâter",
-      "category": "Une expérience à vivre"
-    },
-    {
-      "codename": "CheminéeDorée21",
-      "password": "hohoho16",
-      "realName": "Lutin Farceur",
-      "giftee": "Bonhomme de Neige",
-      "funMessage": "🔔 Ding dong ! C'est l'heure de trouver un cadeau pour",
-      "category": "Quelque chose de luxueux (mais dans le budget)"
-    },
-    {
-      "codename": "BouleEnchantée46",
-      "password": "houx89",
-      "realName": "Bonhomme de Neige",
-      "giftee": "Fée Dragée",
-      "funMessage": "🦌 Rudolf te confie une mission : faire plaisir à",
-      "category": "Quelque chose dont la personne ne soupçonne pas avoir besoin"
-    },
-    {
-      "codename": "RenneNinja92",
-      "password": "sapin72",
-      "realName": "Fée Dragée",
-      "giftee": "Rudolf",
-      "funMessage": "❄️ Sous le sceau du secret, tu dois choyer",
+      "funMessage": "🦌 Les rennes ont choisi ! Tu fais un cadeau à",
       "category": "Quelque chose de nostalgique"
     },
     {
-      "codename": "ÉtoileEnchantée69",
-      "password": "houx36",
+      "codename": "TraineauNinja24",
+      "password": "bonbon5",
+      "realName": "Lutin Farceur",
+      "giftee": "Rudolf",
+      "funMessage": "🔔 Ding dong ! C'est l'heure de trouver un cadeau pour",
+      "category": "Quelque chose qui fait rire"
+    },
+    {
+      "codename": "GuirlandeScintillante76",
+      "password": "hohoho3",
       "realName": "Rudolf",
-      "giftee": "Comète",
-      "funMessage": "❄️ Sous le sceau du secret, tu dois choyer",
+      "giftee": "Mère Noël",
+      "funMessage": "🦌 Les rennes ont choisi ! Tu fais un cadeau à",
+      "category": "Une expérience à vivre"
+    },
+    {
+      "codename": "TraineauScintillant94",
+      "password": "reveillon27",
+      "realName": "Mère Noël",
+      "giftee": "Fée Dragée",
+      "funMessage": "🎄 C'est décidé ! Tu offres un cadeau à",
+      "category": "Quelque chose de luxueux (mais dans le budget)"
+    },
+    {
+      "codename": "RenneMystère10",
+      "password": "reveillon68",
+      "realName": "Fée Dragée",
+      "giftee": "Bonhomme de Neige",
+      "funMessage": "⭐ Ta mission : faire un cadeau à",
+      "category": "Quelque chose à manger ou à boire"
+    },
+    {
+      "codename": "TraineauMystère14",
+      "password": "etoile46",
+      "realName": "Bonhomme de Neige",
+      "giftee": "Noëlle",
+      "funMessage": "🎄 C'est décidé ! Tu offres un cadeau à",
+      "category": "Quelque chose dont la personne ne soupçonne pas avoir besoin"
+    },
+    {
+      "codename": "AgentDoré42",
+      "password": "hohoho76",
+      "realName": "Noëlle",
+      "giftee": "Père Noël",
+      "funMessage": "🎁 Mission top secrète : trouver le cadeau parfait pour",
+      "category": "Quelque chose de personnalisé"
+    },
+    {
+      "codename": "CheminéeDorée75",
+      "password": "hohoho43",
+      "realName": "Père Noël",
+      "giftee": "Saint Nicolas",
+      "funMessage": "🎁 Mission top secrète : trouver le cadeau parfait pour",
       "category": "Quelque chose qui fait rire"
     }
   ]

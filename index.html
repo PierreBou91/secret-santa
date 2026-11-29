@@ -78,6 +78,9 @@
             <button type="button" id="demo-btn" class="btn btn-secondary hidden">
                 🎲 Tester avec un agent au hasard
             </button>
+            <button type="button" class="btn btn-secondary show-categories-btn hidden">
+                🎨 Voir toutes les catégories
+            </button>
 
             <p id="error-message" class="error-message hidden"></p>
             
@@ -116,7 +119,22 @@
                 <br>Mais gardez-la secrète quand même 🤫
             </p>
             
+            <button type="button" class="btn btn-secondary show-categories-btn hidden">
+                🎨 Voir toutes les catégories
+            </button>
+
             <button id="logout-btn" class="btn btn-secondary">
+                🔙 Retour à l'Accueil
+            </button>
+        </section>
+
+        <!-- Categories list (demo mode) -->
+        <section id="categories-section" class="card glass-card hidden">
+            <div class="badge">CATÉGORIES</div>
+            <h2>🎨 Les catégories de cadeaux</h2>
+            <p class="categories-intro">Chacun tire une personne et une de ces catégories :</p>
+            <ul id="categories-list" class="categories-list"></ul>
+            <button id="categories-back-btn" class="btn btn-secondary">
                 🔙 Retour à l'Accueil
             </button>
         </section>

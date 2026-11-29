@@ -195,6 +195,7 @@ def generate_json(config: dict, secret_mode: bool = False):
     # Structure finale
     data = {
         "event": event,
+        "categories": categories,
         "participants": participants_data
     }
     

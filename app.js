@@ -11,7 +11,7 @@ let assignmentsData = null;
 let failedAttempts = 0;
 let konamiProgress = 0;
 const KONAMI_CODE = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
-const ADMIN_PASSWORD = 'perenoel2024';
+const ADMIN_PASSWORD = 'noel';
 
 // ============================================
 // 🚀 INITIALIZATION
@@ -44,6 +44,10 @@ async function loadAssignments() {
         if (assignmentsData.event?.demo) {
             document.getElementById('demo-banner').classList.remove('hidden');
             document.getElementById('demo-btn').classList.remove('hidden');
+            if (assignmentsData.categories?.length) {
+                document.querySelectorAll('.show-categories-btn')
+                    .forEach(btn => btn.classList.remove('hidden'));
+            }
         }
         
         console.log('🎄 Données chargées avec succès!');
@@ -160,6 +164,9 @@ function initEventListeners() {
     document.getElementById('demo-btn').addEventListener('click', loginAsRandomAgent);
     logoutBtn.addEventListener('click', handleLogout);
     adminLogoutBtn.addEventListener('click', handleLogout);
+    document.getElementById('categories-back-btn').addEventListener('click', handleLogout);
+    document.querySelectorAll('.show-categories-btn')
+        .forEach(btn => btn.addEventListener('click', showCategories));
 }
 
 function handleLogin(e) {
@@ -279,6 +286,26 @@ function handleLogout() {
     document.getElementById('login-section').classList.remove('hidden');
     document.getElementById('reveal-section').classList.add('hidden');
     document.getElementById('admin-section').classList.add('hidden');
+    document.getElementById('categories-section').classList.add('hidden');
+}
+
+// ============================================
+// 🎨 CATEGORIES LIST (demo mode)
+// ============================================
+
+function showCategories() {
+    const list = document.getElementById('categories-list');
+    list.innerHTML = '';
+    assignmentsData.categories.forEach(category => {
+        const item = document.createElement('li');
+        item.textContent = category;
+        list.appendChild(item);
+    });
+
+    hideError();
+    document.getElementById('login-section').classList.add('hidden');
+    document.getElementById('reveal-section').classList.add('hidden');
+    document.getElementById('categories-section').classList.remove('hidden');
 }
 
 // ============================================
