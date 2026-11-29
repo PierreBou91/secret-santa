@@ -146,6 +146,7 @@ def generate_json(config: dict, secret_mode: bool = False):
     exceptions = config.get("exceptions", [])
     event = config.get("event", {"name": "Secret Santa 🎄", "budget": "20€"})
     fun_messages = config.get("fun_messages", ["🎁 Tu offres à"])
+    categories = config.get("categories") or []
     
     print("🎅 Génération des assignations Secret Santa...")
     print(f"   Participants : {', '.join(participants)}")
@@ -159,12 +160,17 @@ def generate_json(config: dict, secret_mode: bool = False):
     # Assigner les Secret Santas
     assignments = assign_secret_santas(participants, exceptions)
     
+    # Deal gift categories evenly: shuffle, then repeat if there are more people
+    dealt_categories = []
+    while categories and len(dealt_categories) < len(assignments):
+        dealt_categories += random.sample(categories, len(categories))
+
     # Créer les données pour chaque participant
     participants_data = []
     used_codenames = set()
     used_passwords = set()
     
-    for name, giftee in assignments.items():
+    for i, (name, giftee) in enumerate(assignments.items()):
         # Générer un nom de code unique
         codename = generate_codename(config)
         while codename in used_codenames:
@@ -182,7 +188,8 @@ def generate_json(config: dict, secret_mode: bool = False):
             "password": password,
             "realName": name,
             "giftee": giftee,
-            "funMessage": random.choice(fun_messages)
+            "funMessage": random.choice(fun_messages),
+            "category": dealt_categories[i] if dealt_categories else None
         })
     
     # Structure finale
@@ -233,6 +240,8 @@ def generate_json(config: dict, secret_mode: bool = False):
         print("-" * 40)
         for p in participants_data:
             print(f"   {p['realName']:12} → offre à → {p['giftee']}")
+            if p["category"]:
+                print(f"      Catégorie : {p['category']}")
             print(f"      Nom de code : {p['codename']}")
             print(f"      Mot de passe : {p['password']}")
             print()

@@ -3,34 +3,41 @@
 # Edit this file to customize your Secret Santa!
 
 event:
-  name: "Secret Santa des Cousins 🎄"
+  name: "Secret Santa des Cousins 2026 🎄"
   budget: "10 à 20€"
+  # demo: true shows a "DÉMO" banner and a "random agent" button so people can
+  # try the site without credentials. Set it to false for the real draw.
+  demo: true
 
-# List of participants
+# List of participants (fake names for the demo; put the real ones here for the draw)
 participants:
-  - Pierre
-  - Gautier
-  - Olivia
-  - Fanny
-  - Anna
-  - Elzéar
-  - Margaux
-  - Ulysse
-  - Olivier
-  - Dei
+  - Père Noël
+  - Mère Noël
+  - Rudolf
+  - Comète
+  - Éclair
+  - Fée Dragée
+  - Lutin Farceur
+  - Bonhomme de Neige
 
 # Exception rules: pairs that cannot be assigned to each other
 # Example: [[Pierre, Olivia], [Gautier, Fanny]]
 # Each pair means neither person can give to or receive from the other
 exceptions: [
-  [Gautier, Dei],
-  [Olivia, Gautier],
-  [Elzéar, Margaux],
-  [Ulysse, Margaux],
-  [Elzéar, Ulysse],
-  [Fanny, Olivier],
-  [Pierre, Anna]
+  [Père Noël, Mère Noël]
 ]
+
+# Gift categories: each participant draws a person AND one of these.
+# They are dealt out evenly (shuffled, then repeated if there are more people).
+# Remove this list to go back to a classic draw.
+categories:
+  - "Quelque chose qui fait rire"
+  - "Quelque chose dont la personne ne soupçonne pas avoir besoin"
+  - "Quelque chose de nostalgique"
+  - "Quelque chose de luxueux (mais dans le budget)"
+  - "Quelque chose de personnalisé"
+  - "Quelque chose à manger ou à boire"
+  - "Une expérience à vivre"
 
 # Messages fun pour la révélation
 fun_messages:

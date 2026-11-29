@@ -1,78 +1,73 @@
 {
   "event": {
-    "name": "Secret Santa des Cousins 🎄",
-    "budget": "10 à 20€"
+    "name": "Secret Santa des Cousins 2026 🎄",
+    "budget": "10 à 20€",
+    "demo": true
   },
   "participants": [
     {
-      "codename": "AgentScintillant50",
-      "password": "cadeau23",
-      "realName": "Anna",
-      "giftee": "Elzéar",
-      "funMessage": "🦌 Rudolf te confie une mission : faire plaisir à"
+      "codename": "LutinFestif58",
+      "password": "etoile70",
+      "realName": "Comète",
+      "giftee": "Mère Noël",
+      "funMessage": "❄️ Sous le sceau du secret, tu dois choyer",
+      "category": "Quelque chose de personnalisé"
     },
     {
-      "codename": "LutinMagique19",
-      "password": "neige67",
-      "realName": "Elzéar",
-      "giftee": "Fanny",
-      "funMessage": "🎅 Ho ho ho ! Le Père Noël compte sur toi pour"
+      "codename": "GuirlandeSecrète82",
+      "password": "neige66",
+      "realName": "Mère Noël",
+      "giftee": "Éclair",
+      "funMessage": "🎄 Le destin a parlé ! Tu dois gâter",
+      "category": "Quelque chose à manger ou à boire"
     },
     {
-      "codename": "TraineauDoré95",
-      "password": "renne6",
-      "realName": "Fanny",
-      "giftee": "Margaux",
-      "funMessage": "🎄 Le destin a parlé ! Tu dois gâter"
+      "codename": "TraineauJoyeux11",
+      "password": "neige77",
+      "realName": "Éclair",
+      "giftee": "Père Noël",
+      "funMessage": "🎁 Mission top secrète : trouver le cadeau parfait pour",
+      "category": "Quelque chose qui fait rire"
     },
     {
-      "codename": "GuirlandeJoyeuse69",
-      "password": "renne86",
-      "realName": "Margaux",
-      "giftee": "Dei",
-      "funMessage": "❄️ Sous le sceau du secret, tu dois choyer"
+      "codename": "BouleJoyeuse13",
+      "password": "bonbon40",
+      "realName": "Père Noël",
+      "giftee": "Lutin Farceur",
+      "funMessage": "🎄 Le destin a parlé ! Tu dois gâter",
+      "category": "Une expérience à vivre"
     },
     {
-      "codename": "AgentScintillant64",
-      "password": "reveillon48",
-      "realName": "Dei",
-      "giftee": "Ulysse",
-      "funMessage": "❄️ Sous le sceau du secret, tu dois choyer"
+      "codename": "CheminéeDorée21",
+      "password": "hohoho16",
+      "realName": "Lutin Farceur",
+      "giftee": "Bonhomme de Neige",
+      "funMessage": "🔔 Ding dong ! C'est l'heure de trouver un cadeau pour",
+      "category": "Quelque chose de luxueux (mais dans le budget)"
     },
     {
-      "codename": "TraineauDoré50",
-      "password": "cadeau81",
-      "realName": "Ulysse",
-      "giftee": "Gautier",
-      "funMessage": "⭐ Les étoiles se sont alignées ! Tu offres à"
+      "codename": "BouleEnchantée46",
+      "password": "houx89",
+      "realName": "Bonhomme de Neige",
+      "giftee": "Fée Dragée",
+      "funMessage": "🦌 Rudolf te confie une mission : faire plaisir à",
+      "category": "Quelque chose dont la personne ne soupçonne pas avoir besoin"
     },
     {
-      "codename": "GuirlandeGivrée46",
-      "password": "cadeau93",
-      "realName": "Gautier",
-      "giftee": "Olivier",
-      "funMessage": "❄️ Sous le sceau du secret, tu dois choyer"
+      "codename": "RenneNinja92",
+      "password": "sapin72",
+      "realName": "Fée Dragée",
+      "giftee": "Rudolf",
+      "funMessage": "❄️ Sous le sceau du secret, tu dois choyer",
+      "category": "Quelque chose de nostalgique"
     },
     {
-      "codename": "AgentScintillant47",
-      "password": "cadeau84",
-      "realName": "Olivier",
-      "giftee": "Pierre",
-      "funMessage": "❄️ Sous le sceau du secret, tu dois choyer"
-    },
-    {
-      "codename": "LutinNinja67",
-      "password": "bonbon98",
-      "realName": "Pierre",
-      "giftee": "Olivia",
-      "funMessage": "🔔 Ding dong ! C'est l'heure de trouver un cadeau pour"
-    },
-    {
-      "codename": "TraineauFestif46",
-      "password": "renne25",
-      "realName": "Olivia",
-      "giftee": "Anna",
-      "funMessage": "⭐ Les étoiles se sont alignées ! Tu offres à"
+      "codename": "ÉtoileEnchantée69",
+      "password": "houx36",
+      "realName": "Rudolf",
+      "giftee": "Comète",
+      "funMessage": "❄️ Sous le sceau du secret, tu dois choyer",
+      "category": "Quelque chose qui fait rire"
     }
   ]
 }

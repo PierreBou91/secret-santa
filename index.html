@@ -28,6 +28,11 @@
     </audio>
 
     <main>
+        <!-- Demo banner (shown when event.demo is true) -->
+        <div id="demo-banner" class="demo-banner hidden">
+            🧪 Démo : tirage fictif, rien n'est réel !
+        </div>
+
         <!-- Login Section -->
         <section id="login-section" class="card glass-card">
             <div class="badge">TOP SECRET</div>
@@ -70,6 +75,10 @@
                 </button>
             </form>
             
+            <button type="button" id="demo-btn" class="btn btn-secondary hidden">
+                🎲 Tester avec un agent au hasard
+            </button>
+
             <p id="error-message" class="error-message hidden"></p>
             
             <div class="budget-info">
@@ -94,6 +103,11 @@
                         🎁
                     </div>
                     <h3 id="giftee-name" class="giftee-name"></h3>
+                </div>
+
+                <div id="category-reveal" class="category-reveal hidden">
+                    <div class="category-label">🎨 ET TON CADEAU DOIT ÊTRE...</div>
+                    <p id="category-name" class="category-name"></p>
                 </div>
             </div>
             

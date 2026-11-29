@@ -12,46 +12,37 @@ Un site web festif et hilarant pour organiser votre Secret Santa en famille !
 
 ## 🚀 Installation
 
-### 1. Configurer les participants
+### 1. Configure the draw
 
-Éditez le fichier `config.yaml` à la racine du projet :
+Edit `config.yaml`:
 
-```yaml
-participants:
-  - Prénom1
-  - Prénom2
-  # etc.
+- `participants`: the people in the draw.
+- `exceptions` (optional): pairs who must not give to each other (couples, siblings).
+- `categories` (optional): each person draws someone AND a gift category. Categories
+  are dealt out evenly. Remove the list for a classic draw.
+- `event.demo`: `true` shows a "Démo" banner and a "random agent" button so anyone
+  can try the site without credentials. Set it to `false` for the real draw.
 
-# Paires interdites (optionnel) - aucun des deux ne peut offrir à l'autre
-exceptions:
-  - [Prénom1, Prénom2]  # exemple: couple ou fratrie
-```
+The current config is a demo with fake participants.
 
-### 2. Générer les assignations
+### 2. Generate the assignments
 
 ```bash
-pip install pyyaml  # si pas déjà installé
-python scripts/generate_santa.py
+pip install pyyaml  # if needed
+python scripts/generate_santa.py --secret
 ```
 
-Options :
-- `--secret` ou `-s` : Mode secret (l'organisateur ne voit pas les assignations)
-
-### 2. Récupérer les identifiants
-
-Le script affiche les noms de code et mots de passe de chaque participant.
-Envoyez à chacun ses identifiants en privé !
+`--secret` hides who gives to whom, so the organizer can take part too. The
+script writes `data/assignments.json` (read by the site) and
+`data/credentials.txt` (codename + password per person, to send privately).
 
 ### 3. Deploy (Dokploy)
 
 The site is a static page served by nginx (see `Dockerfile`; only the files the
 page loads are copied, so `credentials.txt` and `config.yaml` are never served).
 
-- Dokploy project `Secret Santa`
-- **staging**: `secretsanta-stg-web`, redeploys on every push to `main`,
-  https://staging.secretsanta.pbou.dev
-- **production**: `secretsanta-prod-web`, deploys only when a git tag is pushed;
-  no domain yet (add one in Dokploy before the first tag)
+One app, Dokploy project `Secret Santa`: `secretsanta-web` redeploys on every
+push to `main` and serves https://secretsanta.pbou.dev
 
 ## 🥚 Easter Eggs
 

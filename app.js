@@ -39,6 +39,12 @@ async function loadAssignments() {
         if (assignmentsData.event?.budget) {
             document.getElementById('budget-display').textContent = assignmentsData.event.budget;
         }
+
+        // Demo mode: banner + one-tap login with a random fake agent
+        if (assignmentsData.event?.demo) {
+            document.getElementById('demo-banner').classList.remove('hidden');
+            document.getElementById('demo-btn').classList.remove('hidden');
+        }
         
         console.log('🎄 Données chargées avec succès!');
     } catch (error) {
@@ -151,6 +157,7 @@ function initEventListeners() {
     const adminLogoutBtn = document.getElementById('admin-logout-btn');
     
     loginForm.addEventListener('submit', handleLogin);
+    document.getElementById('demo-btn').addEventListener('click', loginAsRandomAgent);
     logoutBtn.addEventListener('click', handleLogout);
     adminLogoutBtn.addEventListener('click', handleLogout);
 }
@@ -184,6 +191,18 @@ function handleLogin(e) {
         failedAttempts++;
         handleFailedAttempt();
     }
+}
+
+/**
+ * Demo mode: fill the form with a random participant's credentials and log in
+ */
+function loginAsRandomAgent() {
+    if (!assignmentsData) return;
+    const list = assignmentsData.participants;
+    const p = list[Math.floor(Math.random() * list.length)];
+    document.getElementById('codename').value = p.codename;
+    document.getElementById('password').value = p.password;
+    showReveal(p);
 }
 
 function handleFailedAttempt() {
@@ -232,6 +251,14 @@ function showReveal(participant) {
     document.getElementById('agent-name').textContent = participant.realName;
     document.getElementById('fun-message').textContent = participant.funMessage;
     document.getElementById('giftee-name').textContent = participant.giftee;
+
+    const categoryReveal = document.getElementById('category-reveal');
+    if (participant.category) {
+        document.getElementById('category-name').textContent = participant.category;
+        categoryReveal.classList.remove('hidden');
+    } else {
+        categoryReveal.classList.add('hidden');
+    }
     
     // Basculer les sections
     document.getElementById('login-section').classList.add('hidden');
@@ -271,6 +298,7 @@ function showAdminView() {
             <span class="giver">${p.realName}</span>
             <span class="arrow">→</span>
             <span class="receiver">${p.giftee}</span>
+            ${p.category ? `<span class="category">${p.category}</span>` : ''}
         `;
         adminList.appendChild(item);
     });

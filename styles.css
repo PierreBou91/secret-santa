@@ -173,6 +173,7 @@ body {
 
 main {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: calc(100vh - 80px);
@@ -218,6 +219,7 @@ main {
     font-weight: 800;
     letter-spacing: 2px;
     text-transform: uppercase;
+    white-space: nowrap;
     box-shadow: 0 4px 15px var(--red-glow);
 }
 
@@ -565,6 +567,65 @@ main {
 .admin-item .receiver {
     color: var(--green-primary);
     font-weight: 600;
+}
+
+.admin-item {
+    flex-wrap: wrap;
+}
+
+.admin-item .category {
+    flex-basis: 100%;
+    margin-top: 4px;
+    color: var(--gold-primary);
+    font-size: 0.8rem;
+}
+
+/* ============================================
+   🎨 GIFT CATEGORY + DEMO MODE
+   ============================================ */
+
+.category-reveal {
+    margin-top: 28px;
+    padding: 20px;
+    border: 2px dashed var(--gold-primary);
+    border-radius: 16px;
+    background: rgba(244, 162, 97, 0.08);
+    opacity: 0;
+    animation: category-in 0.6s ease-out 1.2s forwards;
+}
+
+.category-label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--gold-primary);
+    margin-bottom: 10px;
+}
+
+.category-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--white-snow);
+    line-height: 1.4;
+}
+
+@keyframes category-in {
+    from { opacity: 0; transform: translateY(12px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.demo-banner {
+    width: 100%;
+    max-width: 500px;
+    margin: 24px 0 28px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: rgba(233, 196, 106, 0.15);
+    border: 1px solid rgba(233, 196, 106, 0.5);
+    color: #e9c46a;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
 }
 
 /* ============================================
