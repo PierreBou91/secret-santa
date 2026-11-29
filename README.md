@@ -42,20 +42,16 @@ Options :
 Le script affiche les noms de code et mots de passe de chaque participant.
 Envoyez à chacun ses identifiants en privé !
 
-### 3. Déployer sur GitHub Pages
+### 3. Deploy (Dokploy)
 
-1. Créez un repo GitHub
-2. Activez Pages dans les paramètres (source: GitHub Actions)
-3. Poussez le code :
+The site is a static page served by nginx (see `Dockerfile`; only the files the
+page loads are copied, so `credentials.txt` and `config.yaml` are never served).
 
-```bash
-git init
-git add .
-git commit -m "🎄 Ho ho ho!"
-git branch -M main
-git remote add origin https://github.com/VOTRE_USER/secret-santa.git
-git push -u origin main
-```
+- Dokploy project `Secret Santa`
+- **staging**: `secretsanta-stg-web`, redeploys on every push to `main`,
+  https://staging.secretsanta.pbou.dev
+- **production**: `secretsanta-prod-web`, deploys only when a git tag is pushed;
+  no domain yet (add one in Dokploy before the first tag)
 
 ## 🥚 Easter Eggs
 
