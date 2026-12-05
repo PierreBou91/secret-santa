@@ -50,7 +50,7 @@ GitHub App provider, trigger push on `main`, https://secretsanta.pbou.dev
 
 Demo is live with 8 fake participants and 6 categories. Pierre sent (or is about
 to send) the cousins the demo link to collect feedback on the categories and on
-the theme. Last year's real draw is gone from the working tree (still in git history).
+the theme; the drafted message is in `docs/message-cousins.md`. Last year's real draw is gone from the working tree (still in git history).
 
 ## Open questions (Pierre and the cousins decide)
 
@@ -62,8 +62,14 @@ the theme. Last year's real draw is gone from the working tree (still in git his
 - Theme: "agents secrets du Père Noël" was already last year's; Pierre offered a new one.
 - Who takes part this year (and the exception pairs).
 - Can two people get the same category? Today yes, when people outnumber categories.
-- The repo is public and `assignments.json` is readable by anyone: fine for a family
-  game, but the pairings are not truly secret. Making the repo private is the easy step.
+- **Decide BEFORE the real draw: the repo is PUBLIC.** Committing the real
+  `data/assignments.json` (and `credentials.txt`) would make every pairing and
+  password readable on GitHub. Options: make the repo private (simplest; the Dokploy
+  GitHub App still deploys it), or keep real data out of git (the `Dockerfile` copies
+  `data/assignments.json` from the repo, so the file would then have to reach the
+  container another way, e.g. a Dokploy file mount). Note that even then, the live
+  site serves `assignments.json` to any visitor, so pairings are hidden from casual
+  users only, not truly secret.
 
 ## Next steps
 
