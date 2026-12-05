@@ -53,7 +53,7 @@ push to `main` and serves https://secretsanta.pbou.dev
 
 ## 💰 Budget
 
-10 à 20€ (modifiable dans `scripts/generate_santa.py`)
+10 à 20€ (set in `config.yaml`, `event.budget`)
 
 ---
 
