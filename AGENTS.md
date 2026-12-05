@@ -45,6 +45,9 @@ GitHub App provider, trigger push on `main`, https://secretsanta.pbou.dev
 - Demo mode (`event.demo: true`): fake festive participants, a "DÉMO" banner, a
   "random agent" button and a "see all categories" button. The real draw sets it to `false`.
 - UI copy is French; code, comments and docs are English. No em/en dashes in UI copy.
+- The repo stays PUBLIC, real draw included (Pierre, 2026-12-05: "totally fine, the
+  cousins won't cheat"). Committing the real `assignments.json` / `credentials.txt`
+  is accepted, even though anyone could read the pairings on GitHub or on the site.
 
 ## Current state (2026-12-05)
 
@@ -62,14 +65,6 @@ the theme; the drafted message is in `docs/message-cousins.md`. Last year's real
 - Theme: "agents secrets du Père Noël" was already last year's; Pierre offered a new one.
 - Who takes part this year (and the exception pairs).
 - Can two people get the same category? Today yes, when people outnumber categories.
-- **Decide BEFORE the real draw: the repo is PUBLIC.** Committing the real
-  `data/assignments.json` (and `credentials.txt`) would make every pairing and
-  password readable on GitHub. Options: make the repo private (simplest; the Dokploy
-  GitHub App still deploys it), or keep real data out of git (the `Dockerfile` copies
-  `data/assignments.json` from the repo, so the file would then have to reach the
-  container another way, e.g. a Dokploy file mount). Note that even then, the live
-  site serves `assignments.json` to any visitor, so pairings are hidden from casual
-  users only, not truly secret.
 
 ## Next steps
 
