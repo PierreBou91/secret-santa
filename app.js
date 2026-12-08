@@ -260,8 +260,16 @@ function showReveal(participant) {
     document.getElementById('giftee-name').textContent = participant.giftee;
 
     const categoryReveal = document.getElementById('category-reveal');
-    if (participant.category) {
-        document.getElementById('category-name').textContent = participant.category;
+    const categories = participant.categories || [];
+    if (categories.length) {
+        const list = document.getElementById('category-list');
+        list.innerHTML = '';
+        categories.forEach(category => {
+            const item = document.createElement('li');
+            item.textContent = category;
+            list.appendChild(item);
+        });
+        document.getElementById('category-count').textContent = categories.length;
         categoryReveal.classList.remove('hidden');
     } else {
         categoryReveal.classList.add('hidden');
@@ -325,7 +333,7 @@ function showAdminView() {
             <span class="giver">${p.realName}</span>
             <span class="arrow">→</span>
             <span class="receiver">${p.giftee}</span>
-            ${p.category ? `<span class="category">${p.category}</span>` : ''}
+            ${(p.categories || []).map(c => `<span class="category">${c}</span>`).join('')}
         `;
         adminList.appendChild(item);
     });

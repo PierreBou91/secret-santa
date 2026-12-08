@@ -9,7 +9,7 @@ Read `README.md` for the config format and the draw procedure.
 ## Layout
 
 - `index.html`, `app.js`, `styles.css`, `res/`: the site (no build step, no framework).
-- `config.yaml`: participants, exceptions, gift categories, reveal sentences,
+- `config.yaml`: participants, groups (households), last year's draw, gift categories, reveal sentences,
   codename/password word lists, `event.demo` flag.
 - `scripts/generate_santa.py`: draws assignments and writes
   `data/assignments.json` (read by the site) and `data/credentials.txt` (to send
@@ -37,8 +37,13 @@ GitHub App provider, trigger push on `main`, https://secretsanta.pbou.dev
 
 - 2026 variant: person + gift category, chosen by the cousins over the other ideas
   (first letter of the name, favourite colour, White Elephant, etc.).
-- Categories are dealt out evenly (shuffle, then repeat when there are more people
-  than categories). "Une expérience à vivre" was removed: too hard on a small budget.
+- Draw rules (Pierre, 2026-12-08): nobody draws someone from their own household
+  group (Peyronnet, Bouriat/Sander, Penon, Audibert, in `config.yaml`), and nobody
+  draws the same person as last year (2025 final draw = commit a1165ee).
+- Categories: 14 kept (the cousins' list minus "moche, mais avec amour" and "de ta
+  région"; earlier "expérience à vivre", "luxueux" and "ne soupçonne pas avoir besoin"
+  were dropped). Each person gets 3 different random categories and picks one; the
+  reveal says so explicitly. Two people can share categories.
 - Reveal sentences are plain French ("tu offres un cadeau à ...") because some
   cousins are not fluent; avoid idioms and avoid naming characters who might be
   participants.
@@ -49,25 +54,23 @@ GitHub App provider, trigger push on `main`, https://secretsanta.pbou.dev
   cousins won't cheat"). Committing the real `assignments.json` / `credentials.txt`
   is accepted, even though anyone could read the pairings on GitHub or on the site.
 
-## Current state (2026-12-05)
+## Current state (2026-12-08)
 
-Demo is live with 8 fake participants and 6 categories. Pierre sent (or is about
-to send) the cousins the demo link to collect feedback on the categories and on
-the theme; the drafted message is in `docs/message-cousins.md`. Last year's real draw is gone from the working tree (still in git history).
+A TEST draw with the real 11 participants and the real rules is live
+(`demo: false`, generated without `--secret`, so Pierre has seen the pairs).
+Pierre checks it before the real draw. The cousins' demo message is in
+`docs/message-cousins.md`. To verify any draw independently of the generator,
+re-check the JSON against `groups`, `last_year` and 3 distinct categories each.
 
-## Open questions (Pierre and the cousins decide)
+## Open questions
 
-- Final category list. Proposed additions not yet chosen: fait main, seconde main,
-  qui sent bon, doux, pour l'hiver, inutile mais génial, moche mais avec amour,
-  minuscule, couleur préférée, première lettre du prénom, de ta région, qui se joue.
-  Also proposed: reword "Quelque chose dont la personne ne soupçonne pas avoir
-  besoin" to "Quelque chose d'utile auquel la personne n'a pas pensé".
 - Theme: "agents secrets du Père Noël" was already last year's; Pierre offered a new one.
-- Who takes part this year (and the exception pairs).
-- Can two people get the same category? Today yes, when people outnumber categories.
+- "Quelque chose de sa couleur préférée" needs the giver to know that colour
+  (the cousins once suggested asking for it on the site).
 
 ## Next steps
 
-1. Apply the cousins' feedback (categories, maybe a new theme).
-2. Real draw: real names + exceptions in `config.yaml`, `demo: false`, run with `--secret`.
+1. Pierre validates the test draw on the live site.
+2. Real draw: `python scripts/generate_santa.py --secret` (so Pierre, who takes part,
+   does not see the pairs; he must not open the admin view either).
 3. Push to `main` (deploys), then send each cousin their credentials from `data/credentials.txt`.

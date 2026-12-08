@@ -7,36 +7,62 @@ event:
   budget: "10 à 20€"
   # demo: true shows a "DÉMO" banner and a "random agent" button so people can
   # try the site without credentials. Set it to false for the real draw.
-  demo: true
+  demo: false
 
-# List of participants (fake names for the demo; put the real ones here for the draw)
 participants:
-  - Père Noël
-  - Mère Noël
-  - Rudolf
-  - Saint Nicolas
-  - Noëlle
-  - Fée Dragée
-  - Lutin Farceur
-  - Bonhomme de Neige
+  - Olivia
+  - Pierre
+  - Valentine
+  - Charlotte
+  - Elzéar
+  - Ulysse
+  - Margaux
+  - Anna
+  - Fanny
+  - Gautier
+  - Olivier
 
-# Exception rules: pairs that cannot be assigned to each other
-# Example: [[Pierre, Olivia], [Gautier, Fanny]]
-# Each pair means neither person can give to or receive from the other
-exceptions: [
-  [Père Noël, Mère Noël]
-]
+# Groups: people in the same group never draw each other (family households).
+# A pair works as a group of two.
+groups:
+  Peyronnet: [Olivia, Gautier]
+  Bouriat/Sander: [Charlotte, Pierre, Anna, Valentine]
+  Penon: [Ulysse, Margaux, Elzéar]
+  Audibert: [Fanny, Olivier]
 
-# Gift categories: each participant draws a person AND one of these.
-# They are dealt out evenly (shuffled, then repeated if there are more people).
-# Remove this list to go back to a classic draw.
+# Last year's draw (giver: receiver, commit a1165ee "Final assignment", 2025-12-15).
+# Nobody draws the same person again. Names not taking part this year are ignored.
+last_year:
+  Anna: Elzéar
+  Elzéar: Fanny
+  Fanny: Margaux
+  Margaux: Dei
+  Dei: Ulysse
+  Ulysse: Gautier
+  Gautier: Olivier
+  Olivier: Pierre
+  Pierre: Olivia
+  Olivia: Anna
+
+# Gift categories: each participant gets `categories_per_person` different
+# categories picked at random, and chooses one of them for the gift.
+# Remove the list to go back to a classic draw.
+categories_per_person: 3
 categories:
   - "Quelque chose qui fait rire"
-  - "Quelque chose dont la personne ne soupçonne pas avoir besoin"
   - "Quelque chose de nostalgique"
-  - "Quelque chose de luxueux (mais dans le budget)"
   - "Quelque chose de personnalisé"
   - "Quelque chose à manger ou à boire"
+  - "Quelque chose de fait main"
+  - "Quelque chose de seconde main"
+  - "Quelque chose qui sent bon"
+  - "Quelque chose de doux"
+  - "Quelque chose pour l'hiver"
+  - "Quelque chose d'inutile mais génial"
+  - "Quelque chose de minuscule"
+  - "Quelque chose de sa couleur préférée"
+  - "Quelque chose qui commence par la première lettre de son prénom"
+  - "Quelque chose qui se joue"
 
 # Messages fun pour la révélation
 fun_messages:

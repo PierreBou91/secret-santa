@@ -50,20 +50,40 @@ def generate_password(config: dict) -> str:
     return random.choice(passwords) + str(random.randint(1, 99))
 
 
-def assign_secret_santas(participants: list[str], exceptions: list[list[str]]) -> dict[str, str]:
+def build_forbidden_pairs(config: dict) -> set[tuple[str, str]]:
+    """
+    Forbidden (giver, receiver) pairs:
+    - groups: nobody draws someone from their own group (both directions);
+    - last_year: nobody draws the same person as last year (one direction).
+    Unknown names in groups stop the script: a typo would silently drop a rule.
+    """
+    participants = set(config["participants"])
+    forbidden = set()
+
+    for group_name, members in (config.get("groups") or {}).items():
+        unknown = [m for m in members if m not in participants]
+        if unknown:
+            print(f"❌ Groupe {group_name} : nom(s) inconnu(s) {unknown}")
+            exit(1)
+        for giver in members:
+            for receiver in members:
+                if giver != receiver:
+                    forbidden.add((giver, receiver))
+
+    # Last year's givers or receivers who don't take part this year are ignored
+    for giver, receiver in (config.get("last_year") or {}).items():
+        forbidden.add((giver, receiver))
+
+    return forbidden
+
+
+def assign_secret_santas(participants: list[str], forbidden_pairs: set) -> dict[str, str]:
     """
     Assigne aléatoirement un Secret Santa à chaque participant.
     Garantit que:
     - Personne ne s'offre à soi-même
-    - Les paires d'exceptions ne sont pas assignées l'une à l'autre
+    - Aucune paire interdite (groupes, tirage de l'an dernier)
     """
-    # Convertir les exceptions en set de tuples pour recherche rapide
-    forbidden_pairs = set()
-    for exc in exceptions:
-        if len(exc) == 2:
-            forbidden_pairs.add((exc[0], exc[1]))
-            forbidden_pairs.add((exc[1], exc[0]))
-    
     max_attempts = 1000
     for attempt in range(max_attempts):
         shuffled = participants.copy()
@@ -134,8 +154,8 @@ def assign_with_backtracking(participants: list[str], forbidden_pairs: set) -> d
     if backtrack(0):
         return assignments
     else:
-        print("❌ Impossible de trouver une assignation valide avec les exceptions données.")
-        print("   Vérifiez que les exceptions ne rendent pas l'assignation impossible.")
+        print("❌ Impossible de trouver une assignation valide avec les contraintes données (groupes, an dernier).")
+        print("   Vérifiez que les contraintes ne rendent pas l'assignation impossible.")
         exit(1)
 
 
@@ -143,34 +163,29 @@ def generate_json(config: dict, secret_mode: bool = False):
     """Génère le fichier JSON avec toutes les assignations."""
     
     participants = config["participants"]
-    exceptions = config.get("exceptions", [])
+    forbidden_pairs = build_forbidden_pairs(config)
     event = config.get("event", {"name": "Secret Santa 🎄", "budget": "20€"})
     fun_messages = config.get("fun_messages", ["🎁 Tu offres à"])
     categories = config.get("categories") or []
+    categories_per_person = min(config.get("categories_per_person", 1), len(categories))
     
     print("🎅 Génération des assignations Secret Santa...")
     print(f"   Participants : {', '.join(participants)}")
     
-    if exceptions:
-        print(f"   Exceptions : {len(exceptions)} paire(s) interdite(s)")
+    print(f"   Contraintes : {len(forbidden_pairs)} paire(s) interdite(s)")
     
     if secret_mode:
         print("\n🤫 MODE SECRET ACTIVÉ - Les assignations ne seront PAS affichées !")
     
     # Assigner les Secret Santas
-    assignments = assign_secret_santas(participants, exceptions)
-    
-    # Deal gift categories evenly: shuffle, then repeat if there are more people
-    dealt_categories = []
-    while categories and len(dealt_categories) < len(assignments):
-        dealt_categories += random.sample(categories, len(categories))
+    assignments = assign_secret_santas(participants, forbidden_pairs)
 
     # Créer les données pour chaque participant
     participants_data = []
     used_codenames = set()
     used_passwords = set()
     
-    for i, (name, giftee) in enumerate(assignments.items()):
+    for name, giftee in assignments.items():
         # Générer un nom de code unique
         codename = generate_codename(config)
         while codename in used_codenames:
@@ -189,7 +204,8 @@ def generate_json(config: dict, secret_mode: bool = False):
             "realName": name,
             "giftee": giftee,
             "funMessage": random.choice(fun_messages),
-            "category": dealt_categories[i] if dealt_categories else None
+            # Different categories picked at random; the giver chooses one of them
+            "categories": random.sample(categories, categories_per_person)
         })
     
     # Structure finale
@@ -241,8 +257,8 @@ def generate_json(config: dict, secret_mode: bool = False):
         print("-" * 40)
         for p in participants_data:
             print(f"   {p['realName']:12} → offre à → {p['giftee']}")
-            if p["category"]:
-                print(f"      Catégorie : {p['category']}")
+            for category in p["categories"]:
+                print(f"      Catégorie : {category}")
             print(f"      Nom de code : {p['codename']}")
             print(f"      Mot de passe : {p['password']}")
             print()
@@ -269,7 +285,7 @@ if __name__ == "__main__":
         print("Configuration:")
         print("  Éditez le fichier config.yaml à la racine du projet pour:")
         print("  - Modifier la liste des participants")
-        print("  - Ajouter des exceptions (paires interdites)")
+        print("  - Définir les groupes (familles) et le tirage de l'an dernier")
         print("  - Personnaliser les noms de code et mots de passe")
         print()
         print("Exemple:")

@@ -2,80 +2,156 @@
   "event": {
     "name": "Secret Santa des Cousins 2026 🎄",
     "budget": "10 à 20€",
-    "demo": true
+    "demo": false
   },
   "categories": [
     "Quelque chose qui fait rire",
-    "Quelque chose dont la personne ne soupçonne pas avoir besoin",
     "Quelque chose de nostalgique",
-    "Quelque chose de luxueux (mais dans le budget)",
     "Quelque chose de personnalisé",
-    "Quelque chose à manger ou à boire"
+    "Quelque chose à manger ou à boire",
+    "Quelque chose de fait main",
+    "Quelque chose de seconde main",
+    "Quelque chose qui sent bon",
+    "Quelque chose de doux",
+    "Quelque chose pour l'hiver",
+    "Quelque chose d'inutile mais génial",
+    "Quelque chose de minuscule",
+    "Quelque chose de sa couleur préférée",
+    "Quelque chose qui commence par la première lettre de son prénom",
+    "Quelque chose qui se joue"
   ],
   "participants": [
     {
-      "codename": "AgentMystère94",
-      "password": "sapin41",
-      "realName": "Lutin Farceur",
-      "giftee": "Mère Noël",
-      "funMessage": "⭐ Ta mission : faire un cadeau à",
-      "category": "Quelque chose de personnalisé"
-    },
-    {
-      "codename": "CheminéeMystère25",
-      "password": "etoile56",
-      "realName": "Mère Noël",
-      "giftee": "Saint Nicolas",
-      "funMessage": "⭐ Ta mission : faire un cadeau à",
-      "category": "Quelque chose qui fait rire"
-    },
-    {
-      "codename": "ÉtoileSecrète71",
-      "password": "renne80",
-      "realName": "Saint Nicolas",
-      "giftee": "Noëlle",
-      "funMessage": "🎁 Mission top secrète : trouver le cadeau parfait pour",
-      "category": "Quelque chose de nostalgique"
-    },
-    {
-      "codename": "RenneFestif69",
-      "password": "hohoho28",
-      "realName": "Noëlle",
-      "giftee": "Père Noël",
-      "funMessage": "🦌 Les rennes ont choisi ! Tu fais un cadeau à",
-      "category": "Quelque chose dont la personne ne soupçonne pas avoir besoin"
-    },
-    {
-      "codename": "TraineauNinja94",
-      "password": "reveillon49",
-      "realName": "Père Noël",
-      "giftee": "Bonhomme de Neige",
+      "codename": "BonhommeGivré29",
+      "password": "reveillon27",
+      "realName": "Margaux",
+      "giftee": "Charlotte",
       "funMessage": "❄️ Chut, c'est un secret : tu offres un cadeau à",
-      "category": "Quelque chose de luxueux (mais dans le budget)"
+      "categories": [
+        "Quelque chose qui sent bon",
+        "Quelque chose qui fait rire",
+        "Quelque chose qui commence par la première lettre de son prénom"
+      ]
     },
     {
-      "codename": "BouleNinja37",
-      "password": "reveillon53",
-      "realName": "Bonhomme de Neige",
-      "giftee": "Fée Dragée",
+      "codename": "AgentMagique76",
+      "password": "hohoho26",
+      "realName": "Charlotte",
+      "giftee": "Gautier",
       "funMessage": "🔔 Ding dong ! C'est l'heure de trouver un cadeau pour",
-      "category": "Quelque chose à manger ou à boire"
+      "categories": [
+        "Quelque chose de personnalisé",
+        "Quelque chose qui se joue",
+        "Quelque chose de seconde main"
+      ]
     },
     {
-      "codename": "CheminéeGivrée85",
-      "password": "chaussette90",
-      "realName": "Fée Dragée",
-      "giftee": "Rudolf",
-      "funMessage": "⭐ Ta mission : faire un cadeau à",
-      "category": "Quelque chose de nostalgique"
+      "codename": "RenneFestif16",
+      "password": "hohoho3",
+      "realName": "Gautier",
+      "giftee": "Valentine",
+      "funMessage": "🎄 C'est décidé ! Tu offres un cadeau à",
+      "categories": [
+        "Quelque chose de fait main",
+        "Quelque chose pour l'hiver",
+        "Quelque chose de minuscule"
+      ]
     },
     {
-      "codename": "FloconJoyeux53",
-      "password": "guirlande93",
-      "realName": "Rudolf",
-      "giftee": "Lutin Farceur",
+      "codename": "ÉtoileMystère59",
+      "password": "reveillon23",
+      "realName": "Valentine",
+      "giftee": "Elzéar",
       "funMessage": "🎁 Mission top secrète : trouver le cadeau parfait pour",
-      "category": "Quelque chose qui fait rire"
+      "categories": [
+        "Quelque chose de sa couleur préférée",
+        "Quelque chose de personnalisé",
+        "Quelque chose qui se joue"
+      ]
+    },
+    {
+      "codename": "BonhommeScintillant29",
+      "password": "houx54",
+      "realName": "Elzéar",
+      "giftee": "Anna",
+      "funMessage": "🎅 Ho ho ho ! Cette année, tu offres un cadeau à",
+      "categories": [
+        "Quelque chose qui sent bon",
+        "Quelque chose de doux",
+        "Quelque chose qui fait rire"
+      ]
+    },
+    {
+      "codename": "TraineauGivré91",
+      "password": "traineau61",
+      "realName": "Anna",
+      "giftee": "Fanny",
+      "funMessage": "🔔 Ding dong ! C'est l'heure de trouver un cadeau pour",
+      "categories": [
+        "Quelque chose à manger ou à boire",
+        "Quelque chose de minuscule",
+        "Quelque chose qui sent bon"
+      ]
+    },
+    {
+      "codename": "ÉtoileMagique55",
+      "password": "etoile23",
+      "realName": "Fanny",
+      "giftee": "Ulysse",
+      "funMessage": "🎄 C'est décidé ! Tu offres un cadeau à",
+      "categories": [
+        "Quelque chose qui se joue",
+        "Quelque chose de minuscule",
+        "Quelque chose de seconde main"
+      ]
+    },
+    {
+      "codename": "GuirlandeJoyeuse87",
+      "password": "traineau1",
+      "realName": "Ulysse",
+      "giftee": "Pierre",
+      "funMessage": "🎁 Mission top secrète : trouver le cadeau parfait pour",
+      "categories": [
+        "Quelque chose de personnalisé",
+        "Quelque chose qui se joue",
+        "Quelque chose de nostalgique"
+      ]
+    },
+    {
+      "codename": "GuirlandeScintillante95",
+      "password": "chocolat32",
+      "realName": "Pierre",
+      "giftee": "Olivier",
+      "funMessage": "🎅 Ho ho ho ! Cette année, tu offres un cadeau à",
+      "categories": [
+        "Quelque chose pour l'hiver",
+        "Quelque chose de seconde main",
+        "Quelque chose de minuscule"
+      ]
+    },
+    {
+      "codename": "FloconEnchanté36",
+      "password": "etoile91",
+      "realName": "Olivier",
+      "giftee": "Olivia",
+      "funMessage": "🎄 C'est décidé ! Tu offres un cadeau à",
+      "categories": [
+        "Quelque chose qui commence par la première lettre de son prénom",
+        "Quelque chose pour l'hiver",
+        "Quelque chose de fait main"
+      ]
+    },
+    {
+      "codename": "TraineauDoré40",
+      "password": "cadeau36",
+      "realName": "Olivia",
+      "giftee": "Margaux",
+      "funMessage": "⭐ Ta mission : faire un cadeau à",
+      "categories": [
+        "Quelque chose qui fait rire",
+        "Quelque chose d'inutile mais génial",
+        "Quelque chose de seconde main"
+      ]
     }
   ]
 }

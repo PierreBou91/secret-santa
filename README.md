@@ -17,13 +17,15 @@ Un site web festif et hilarant pour organiser votre Secret Santa en famille !
 Edit `config.yaml`:
 
 - `participants`: the people in the draw.
-- `exceptions` (optional): pairs who must not give to each other (couples, siblings).
-- `categories` (optional): each person draws someone AND a gift category. Categories
-  are dealt out evenly. Remove the list for a classic draw.
+- `groups` (optional): people in the same group never draw each other (households).
+  A misspelled name stops the script.
+- `last_year` (optional): last year's `giver: receiver` pairs; nobody draws the same
+  person twice in a row. Names not taking part are ignored.
+- `categories` + `categories_per_person` (optional): each person draws someone AND
+  N different gift categories picked at random, and chooses one of them. Remove the
+  list for a classic draw.
 - `event.demo`: `true` shows a "Démo" banner and a "random agent" button so anyone
   can try the site without credentials. Set it to `false` for the real draw.
-
-The current config is a demo with fake participants.
 
 ### 2. Generate the assignments
 
