@@ -50,17 +50,21 @@ GitHub App provider, trigger push on `main`, https://secretsanta.pbou.dev
 - Demo mode (`event.demo: true`): fake festive participants, a "DÉMO" banner, a
   "random agent" button and a "see all categories" button. The real draw sets it to `false`.
 - UI copy is French; code, comments and docs are English. No em/en dashes in UI copy.
+- Codenames have no number (prefix + suffix, unique ignoring case and accents) and
+  login ignores case and accents (Pierre, 2026-12-08: easier to type on a phone).
+- Participants are written in alphabetical order in `credentials.txt` and
+  `assignments.json`: the draw order revealed the chain (1 gives to 2, 2 to 3...).
 - The repo stays PUBLIC, real draw included (Pierre, 2026-12-05: "totally fine, the
   cousins won't cheat"). Committing the real `assignments.json` / `credentials.txt`
   is accepted, even though anyone could read the pairings on GitHub or on the site.
 
 ## Current state (2026-12-08)
 
-A TEST draw with the real 11 participants and the real rules is live
-(`demo: false`, generated without `--secret`, so Pierre has seen the pairs).
-Pierre checks it before the real draw. The cousins' demo message is in
-`docs/message-cousins.md`. To verify any draw independently of the generator,
-re-check the JSON against `groups`, `last_year` and 3 distinct categories each.
+The REAL 2026 draw is live: 11 participants, generated with `--secret`, so nobody
+(Pierre included) has seen the pairs. Never print or read the pairs from
+`data/assignments.json`, and don't open the admin view: Pierre takes part. To verify a
+draw, run checks that print only OK/booleans (rules, 3 distinct categories each).
+Pierre validated the test draw beforehand (`docs/tests/test-draw.md`, 5/5 passed).
 
 ## Open questions
 
@@ -70,7 +74,5 @@ re-check the JSON against `groups`, `last_year` and 3 distinct categories each.
 
 ## Next steps
 
-1. Pierre validates the test draw on the live site.
-2. Real draw: `python scripts/generate_santa.py --secret` (so Pierre, who takes part,
-   does not see the pairs; he must not open the admin view either).
-3. Push to `main` (deploys), then send each cousin their credentials from `data/credentials.txt`.
+1. Pierre sends each cousin their codename + password from `data/credentials.txt`, privately.
+2. Christmas: gifts exchanged. Next year, `last_year` in `config.yaml` = this draw.

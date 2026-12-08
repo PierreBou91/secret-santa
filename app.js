@@ -188,7 +188,7 @@ function handleLogin(e) {
     
     // Chercher le participant
     const participant = assignmentsData.participants.find(
-        p => p.codename.toLowerCase() === codename.toLowerCase() && p.password === password
+        p => loginKey(p.codename) === loginKey(codename) && p.password === password
     );
     
     if (participant) {
@@ -210,6 +210,13 @@ function loginAsRandomAgent() {
     document.getElementById('codename').value = p.codename;
     document.getElementById('password').value = p.password;
     showReveal(p);
+}
+
+/**
+ * Case- and accent-insensitive form, so "etoilemystere" matches "ÉtoileMystère"
+ */
+function loginKey(text) {
+    return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
 function handleFailedAttempt() {

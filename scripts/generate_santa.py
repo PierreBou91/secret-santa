@@ -6,6 +6,7 @@ Crée les assignations aléatoires et génère le fichier JSON pour le site web.
 
 import json
 import random
+import unicodedata
 from pathlib import Path
 
 try:
@@ -40,8 +41,13 @@ def generate_codename(config: dict) -> str:
     suffix_forms = random.choice(suffixes)
     suffix_word = suffix_forms[0] if gender == "m" else suffix_forms[1]
     
-    number = random.randint(10, 99)
-    return f"{prefix_word}{suffix_word}{number}"
+    return f"{prefix_word}{suffix_word}"
+
+
+def login_key(text: str) -> str:
+    """Case- and accent-insensitive form, the same comparison as the site's login."""
+    decomposed = unicodedata.normalize("NFD", text)
+    return "".join(c for c in decomposed if not unicodedata.combining(c)).lower()
 
 
 def generate_password(config: dict) -> str:
@@ -182,15 +188,19 @@ def generate_json(config: dict, secret_mode: bool = False):
 
     # Créer les données pour chaque participant
     participants_data = []
-    used_codenames = set()
+    used_codenames = set()  # login keys, so two codenames never differ by accents only
+    max_codenames = len(config["codenames"]["prefixes"]) * len(config["codenames"]["suffixes"])
+    if len(assignments) > max_codenames:
+        print(f"❌ Pas assez de noms de code ({max_codenames}) pour {len(assignments)} participants.")
+        exit(1)
     used_passwords = set()
     
     for name, giftee in assignments.items():
         # Générer un nom de code unique
         codename = generate_codename(config)
-        while codename in used_codenames:
+        while login_key(codename) in used_codenames:
             codename = generate_codename(config)
-        used_codenames.add(codename)
+        used_codenames.add(login_key(codename))
         
         # Générer un mot de passe unique
         password = generate_password(config)
@@ -208,6 +218,9 @@ def generate_json(config: dict, secret_mode: bool = False):
             "categories": random.sample(categories, categories_per_person)
         })
     
+    # Alphabetical order: the draw order would reveal the chain (1 gives to 2...)
+    participants_data.sort(key=lambda p: login_key(p["realName"]))
+
     # Structure finale
     data = {
         "event": event,
